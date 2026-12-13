@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laticínios Caseiros</title>
+<meta name="description" content="E-books de laticínios caseiros: iogurtes, manteigas, requeijão, doces de leite e o Guia do Pequeno Produtor.">
+<style>
+@font-face { font-family: 'Lato'; font-weight: 400; src: url(fonts/lato-400.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Lato'; font-weight: 700; src: url(fonts/lato-700.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Playfair Display'; font-weight: 600 800; src: url(fonts/playfair.woff2) format('woff2'); font-display: swap; }
+:root {
+  --creme: #fbf5ea; --card: #fffdf8; --borda: #eadcc5; --marrom: #6b4532; --marrom-esc: #4a2e20;
+  --texto: #3b2a1e; --suave: #7b6450; --dourado: #c9962e;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: 'Lato', system-ui, sans-serif; color: var(--texto); background: var(--creme); line-height: 1.55; }
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; margin: 0; }
+img { max-width: 100%; display: block; }
+button { font: inherit; cursor: pointer; }
+
+/* fundo: troque por uma foto em CONFIG.fundo */
+.fundo { position: fixed; inset: 0; z-index: -1; background:
+  radial-gradient(circle at 15% 20%, rgba(201,150,46,.18), transparent 40%),
+  radial-gradient(circle at 85% 70%, rgba(107,69,50,.14), transparent 45%), var(--creme);
+  background-size: cover; background-position: center; }
+.fundo.foto::after { content: ''; position: absolute; inset: 0; background: rgba(251,245,234,.55); }
+
+.hero { text-align: center; padding: 56px 20px 40px; background: linear-gradient(160deg, var(--marrom) 0%, var(--marrom-esc) 100%); color: #fdf6ea; position: relative; overflow: hidden; }
+.hero.foto { background-size: cover; background-position: center; }
+.hero.foto::before { content: ''; position: absolute; inset: 0; background: rgba(40,24,15,.55); }
+.hero > * { position: relative; }
+.hero .selo { display: inline-block; border: 1.5px solid rgba(253,246,234,.7); border-radius: 40px; padding: 5px 16px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; }
+.hero h1 { font-size: clamp(30px, 6vw, 52px); font-weight: 800; margin: 18px 0 10px; line-height: 1.1; }
+.hero p { max-width: 560px; margin: 0 auto; opacity: .92; font-size: 17px; }
+.hero .linha { width: 70px; height: 2px; background: var(--dourado); margin: 18px auto 0; }
+
+nav { position: sticky; top: 0; z-index: 10; background: rgba(251,245,234,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--borda); display: flex; justify-content: center; gap: 4px; padding: 0 8px; overflow-x: auto; }
+nav a { text-decoration: none; color: var(--suave); font-size: 14px; padding: 14px 14px 12px; border-bottom: 2px solid transparent; white-space: nowrap; }
+nav a.ativo { color: var(--marrom); border-color: var(--marrom); font-weight: 700; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 28px 16px 60px; }
+section { scroll-margin-top: 60px; margin-bottom: 48px; }
+.titulo { display: flex; align-items: center; gap: 10px; font-size: 24px; margin-bottom: 16px; }
+.titulo span { font-size: 26px; }
+
+.painel { background: rgba(255,253,248,.92); border: 1px solid var(--borda); border-radius: 18px; padding: 24px; box-shadow: 0 10px 30px rgba(74,46,32,.08); }
+.boasvindas p { margin: 0 0 10px; }
+.boasvindas .assinatura { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--marrom); margin-top: 6px; }
+
+.contrib { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
+@media (max-width: 760px) { .contrib { grid-template-columns: 1fr; } }
+.contrib h3 { font-size: 20px; margin-bottom: 14px; }
+.valores { display: grid; gap: 10px; }
+.valor { text-align: left; background: var(--card); border: 1.5px solid var(--borda); border-radius: 14px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; position: relative; transition: .15s; color: var(--texto); }
+.valor:hover { border-color: var(--dourado); }
+.valor.sel { border-color: var(--marrom); background: #f6ebdb; box-shadow: 0 0 0 3px rgba(107,69,50,.12); }
+.valor .ic { font-size: 22px; }
+.valor b { display: block; font-size: 16px; }
+.valor small { color: var(--suave); font-style: italic; }
+.valor .tag { position: absolute; top: -9px; right: 12px; background: var(--marrom); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 2px 8px; border-radius: 20px; }
+.recado { background: var(--card); border: 1px solid var(--borda); border-radius: 14px; padding: 16px; font-size: 14px; color: var(--suave); margin-bottom: 14px; }
+.recado em { color: var(--texto); }
+.pix { background: #fff; border-radius: 16px; border-top: 5px solid var(--marrom); padding: 20px; text-align: center; box-shadow: 0 6px 20px rgba(74,46,32,.1); }
+.pix .rot { font-size: 12px; letter-spacing: 2px; font-weight: 700; color: var(--suave); text-transform: uppercase; }
+.pix .chave { margin: 10px 0 14px; border: 1.5px dashed var(--borda); border-radius: 12px; padding: 14px; font-size: 20px; font-weight: 700; word-break: break-all; background: var(--creme); }
+.pix .qtd { font-size: 14px; color: var(--suave); margin: -4px 0 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--marrom); color: #fff; border: 0; border-radius: 12px; padding: 14px 18px; font-weight: 700; font-size: 15px; text-decoration: none; transition: .15s; }
+.btn:hover { background: var(--marrom-esc); }
+.btn.sec { background: transparent; color: var(--marrom); border: 1.5px solid var(--marrom); margin-top: 8px; }
+.pix .dados { font-size: 12px; color: var(--suave); margin-top: 12px; }
+
+.ebooks { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+.ebook { background: var(--card); border: 1px solid var(--borda); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 18px rgba(74,46,32,.07); }
+.ebook .capa { aspect-ratio: 210/297; background: #eee; overflow: hidden; border-bottom: 1px solid var(--borda); }
+.ebook .capa img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.ebook:hover .capa img { transform: scale(1.03); }
+.ebook .info { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.ebook h3 { font-size: 16px; line-height: 1.25; }
+.ebook p { margin: 0; font-size: 13px; color: var(--suave); flex: 1; }
+
+.aviso { background: #fff7e6; border: 1px solid #f0d9a6; border-left: 4px solid var(--dourado); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-bottom: 18px; }
+.categoria { font-family: 'Playfair Display', serif; font-size: 18px; margin: 22px 0 10px; }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.video { background: var(--card); border: 1px solid var(--borda); border-radius: 14px; overflow: hidden; }
+.video .frame { aspect-ratio: 16/9; position: relative; background: #000; cursor: pointer; }
+.video .frame img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+.video .frame .play { position: absolute; inset: 0; display: grid; place-items: center; }
+.video .frame .play i { width: 62px; height: 44px; background: #e02a2a; border-radius: 12px; display: grid; place-items: center; }
+.video .frame .play i::after { content: ''; border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video .leg { padding: 10px 12px 4px; font-size: 14px; font-weight: 700; }
+.video .yt { display: block; padding: 0 12px 10px; font-size: 12px; color: var(--suave); text-decoration: none; }
+.video .yt:hover { color: #c4302b; }
+.vazio { text-align: center; color: var(--suave); padding: 30px; border: 1.5px dashed var(--borda); border-radius: 14px; background: rgba(255,253,248,.7); }
+
+footer { background: var(--marrom-esc); color: #e9dccb; text-align: center; padding: 26px 16px; font-size: 13px; }
+footer b { font-family: 'Playfair Display', serif; font-size: 18px; color: #fff; display: block; margin-bottom: 4px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(120px); background: var(--texto); color: #fff; padding: 12px 20px; border-radius: 30px; font-size: 14px; transition: .3s; z-index: 50; opacity: 0; pointer-events: none; }
+.toast.on { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ===== bloco PIX no estilo "cartões de vidro" ===== */
+.caixa-pix { margin-top: 22px; background: rgba(255,250,240,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(234,220,197,.8); border-radius: 18px; padding: 24px 26px 28px; box-shadow: 0 14px 40px rgba(74,46,32,.12); }
+.caixa-tit { font-family: Georgia, 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+.caixa-pix .contrib { margin-top: 0; gap: 22px; align-items: start; }
+.caixa-pix .valores { gap: 12px; }
+.caixa-pix .valor { background: rgba(255,255,255,.55); border: 1px solid transparent; border-radius: 10px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(74,46,32,.05); }
+.caixa-pix .valor:hover { background: rgba(255,255,255,.8); border-color: rgba(185,165,138,.5); }
+.caixa-pix .valor.sel { background: rgba(231,218,198,.85); border-color: #b9a58a; box-shadow: none; }
+.caixa-pix .valor .ic { font-size: 20px; width: 24px; text-align: center; }
+.caixa-pix .valor b { font-size: 14px; color: var(--marrom); }
+.caixa-pix .valor small { font-size: 12.5px; color: #5d4a3b; line-height: 1.5; display: block; }
+.caixa-pix .valor small strong { font-weight: 700; color: var(--texto); }
+.caixa-pix .valor .tag { top: -8px; font-size: 9px; letter-spacing: .5px; padding: 2px 8px; background: #5a3d2e; }
+.caixa-pix .recado { background: rgba(255,255,255,.6); border: 0; border-radius: 12px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(74,46,32,.05); }
+.caixa-pix .recado em { display: block; font-size: 14px; color: var(--texto); margin-bottom: 8px; line-height: 1.5; }
+.caixa-pix .recado span { font-size: 12.5px; color: #7b6857; line-height: 1.55; display: block; }
+.caixa-pix .pix { border-radius: 16px; border-top: 9px solid #6b4532; padding: 22px 22px 18px; box-shadow: 0 10px 28px rgba(74,46,32,.14); }
+.caixa-pix .pix .rot { font-size: 11px; letter-spacing: 1px; color: #6b4532; }
+.caixa-pix .pix .chave { font-family: 'Trebuchet MS', 'Lato', sans-serif; font-size: 24px; letter-spacing: .5px; color: #2e2118; padding: 16px; margin: 12px 0 16px; border: 1.5px dashed #d9c6aa; background: #faf4ea; }
+.caixa-pix .btn { text-transform: uppercase; letter-spacing: .3px; font-size: 14px; padding: 15px; border-radius: 10px; box-shadow: 0 4px 12px rgba(74,46,32,.25); }
+@media (max-width:760px){ .caixa-tit { font-size: 18px; } .caixa-pix { padding: 20px 16px; } }
+.caixa-pix .pix .dados { font-size: 11.5px; color: #8a7765; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="fundo" id="fundo"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO: edite só esta parte
+   ===================================================================== */
+const CONFIG = {
+  // Dados do PIX (de quem RECEBE: você)
+  pix: {
+    chave: "55999872524",              // celular, CPF só números, e-mail ou chave aleatória
+    tipo: "Celular",                    // aparece como "CHAVE PIX (CELULAR)"
+    nome: "Thiago Luis Lucas",          // nome do titular, como está no banco (até 25 letras)
+    cidade: "GOIANIA",                  // cidade do titular, sem acento (até 15 letras)
+    banco: "CloudWalk IP S.A.",
+  },
+
+  // Valores de contribuição
+  valores: [
+    // bonus: quantos bônus a pessoa ganha nesse valor (0 = não mostra). Só prometa bônus que você vai entregar!
+    { valor: 14.90, icone: "✨", texto: "Apoio que faz diferença.", bonus: 0 },
+    { valor: 24.90, icone: "❤️", texto: "Um carinho que ajuda o projeto a crescer.", bonus: 2 },
+    { valor: 30.00, icone: "💎", texto: "Fortalece ainda mais e motiva novas receitas.", bonus: 3, destaque: "MAIS ESCOLHIDO" },
+    { valor: 39.90, icone: "🏡", texto: "Você faz parte do sonho de levar este projeto ainda mais longe.", bonus: 4 },
+  ],
+
+
+  // Fotos opcionais (coloque o arquivo na pasta "imagens" e escreva o nome aqui)
+  fotoTopo: "imagens/topo.jpg",     // foto do topo (se o arquivo não existir, fica o fundo marrom)
+  fotoFundo: "imagens/fundo.jpg",   // foto de fundo da página (se não existir, fica o fundo creme)
+
+  // Vídeos complementares do YouTube: cole o link do vídeo e um título
+  videos: [
+    // titulo: deixe "" para o site buscar o título do YouTube sozinho, ou escreva o seu
+    // ----- Queijos -----
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=5raW_mdFDwo" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=jZgUuLbvClE" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=tOT2DVkWkFM" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=1bZMUZJV1hc" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=KtQ1GjdKeCs" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=_Fh9whsSIVc" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=r4jmrhBJPk0" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=JHmJH2DUqOs" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=IURhHxR0r8A" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=OSL1rKH_TiI" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=gTeNTl74ajk" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=yFnPM3zZilw" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=EP_3cRImDC8" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=TAnP-4yLQu8" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=Hwv38o4qUtE" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=rzlnVj21VZM" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=11jKAYZfar0" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=6fXSzKOSMaM" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=95YvqaNSV5c" },
+    { categoria: "Queijos", titulo: "", link: "https://www.youtube.com/watch?v=NK8_49skQCA" },
+
+    // ----- Iogurtes -----
+    { categoria: "Iogurtes", titulo: "", link: "https://www.youtube.com/watch?v=t3qcKVKtxjo" },
+    { categoria: "Iogurtes", titulo: "", link: "https://www.youtube.com/watch?v=BnHAzSg0aIk" },
+    { categoria: "Iogurtes", titulo: "", link: "https://www.youtube.com/watch?v=459SVFWuY5Y" },
+    { categoria: "Iogurtes", titulo: "", link: "https://www.youtube.com/watch?v=K_9XeJ5gDuQ" },
+    { categoria: "Iogurtes", titulo: "", link: "https://www.youtube.com/watch?v=zG_MdxsVqMk" },
+    { categoria: "Iogurtes", titulo: "", link: "https://www.youtube.com/watch?v=trVdjivxmU8" },
+    { categoria: "Iogurtes", titulo: "", link: "https://www.youtube.com/watch?v=WXyTtejC634" },
+    { categoria: "Iogurtes", titulo: "", link: "https://www.youtube.com/watch?v=lLgBqQE2tYo" },
+    { categoria: "Iogurtes", titulo: "", link: "https://www.youtube.com/watch?v=3Lk2ObdMVII" },
+    { categoria: "Iogurtes", titulo: "", link: "https://www.youtube.com/watch?v=IunQdQbpgL8" },
+
+    // ----- Requeijão, Cream Cheese e Pastas -----
+    { categoria: "Requeijão, Cream Cheese e Pastas", titulo: "", link: "https://www.youtube.com/watch?v=F1iRhGjBKzs" },
+    { categoria: "Requeijão, Cream Cheese e Pastas", titulo: "", link: "https://www.youtube.com/watch?v=9H09KaNvklk" },
+    { categoria: "Requeijão, Cream Cheese e Pastas", titulo: "", link: "https://www.youtube.com/watch?v=LUu-n9Ruom4" },
+    { categoria: "Requeijão, Cream Cheese e Pastas", titulo: "", link: "https://www.youtube.com/watch?v=aqe4U9tsORo" },
+    { categoria: "Requeijão, Cream Cheese e Pastas", titulo: "", link: "https://www.youtube.com/watch?v=TWhr4BffeK8" },
+    { categoria: "Requeijão, Cream Cheese e Pastas", titulo: "", link: "https://www.youtube.com/watch?v=CcCxXCe6H_Y" },
+    { categoria: "Requeijão, Cream Cheese e Pastas", titulo: "", link: "https://www.youtube.com/watch?v=bYoZ0wB-tiI" },
+    { categoria: "Requeijão, Cream Cheese e Pastas", titulo: "", link: "https://www.youtube.com/watch?v=8Un_s3NG4iE" },
+    { categoria: "Requeijão, Cream Cheese e Pastas", titulo: "", link: "https://www.youtube.com/watch?v=OI3PVBS1nJ0" },
+
+    // ----- Manteigas -----
+    { categoria: "Manteigas", titulo: "", link: "https://www.youtube.com/watch?v=MlFun1o3nPQ" },
+    { categoria: "Manteigas", titulo: "", link: "https://www.youtube.com/watch?v=rSlI0MaDaUo" },
+    { categoria: "Manteigas", titulo: "", link: "https://www.youtube.com/watch?v=i0qQRPSBDMk" },
+    { categoria: "Manteigas", titulo: "", link: "https://www.youtube.com/watch?v=Ii3sSDO1Weg" },
+    { categoria: "Manteigas", titulo: "", link: "https://www.youtube.com/watch?v=n4CH2RbRofo" },
+    { categoria: "Manteigas", titulo: "", link: "https://www.youtube.com/watch?v=AQyRe3kFq8s" },
+    { categoria: "Manteigas", titulo: "", link: "https://www.youtube.com/watch?v=_HqgPz2Tngs" },
+    { categoria: "Manteigas", titulo: "", link: "https://www.youtube.com/watch?v=vCHxkBmy3jk" },
+
+    // ----- Doces de Leite e Derivados -----
+    { categoria: "Doces de Leite e Derivados", titulo: "", link: "https://www.youtube.com/watch?v=_agcrCXAaB8" },
+    { categoria: "Doces de Leite e Derivados", titulo: "", link: "https://www.youtube.com/watch?v=4rv2lFBoWMU" },
+    { categoria: "Doces de Leite e Derivados", titulo: "", link: "https://www.youtube.com/watch?v=R9622np2R4E" },
+    { categoria: "Doces de Leite e Derivados", titulo: "", link: "https://www.youtube.com/watch?v=ffcHcx4nxe4" },
+    { categoria: "Doces de Leite e Derivados", titulo: "", link: "https://www.youtube.com/watch?v=OUC8LvsdjSI" },
+    { categoria: "Doces de Leite e Derivados", titulo: "", link: "https://www.youtube.com/watch?v=OQqB9qRRa44" },
+    { categoria: "Doces de Leite e Derivados", titulo: "", link: "https://www.youtube.com/watch?v=fZkXzdrHMsk" },
+    { categoria: "Doces de Leite e Derivados", titulo: "", link: "https://www.youtube.com/watch?v=9mYKryj4z5M" },
+
+    // ----- Sobremesas com Laticínios -----
+    { categoria: "Sobremesas com Laticínios", titulo: "", link: "https://www.youtube.com/watch?v=_Q5S9IL7FUc" },
+    { categoria: "Sobremesas com Laticínios", titulo: "", link: "https://www.youtube.com/watch?v=8az1DVbQFhw" },
+    { categoria: "Sobremesas com Laticínios", titulo: "", link: "https://www.youtube.com/watch?v=OvfGXwD9MTA" },
+    { categoria: "Sobremesas com Laticínios", titulo: "", link: "https://www.youtube.com/watch?v=aDLQ9LlYZ3g" },
+    { categoria: "Sobremesas com Laticínios", titulo: "", link: "https://www.youtube.com/watch?v=pGsPu5JEAbQ" },
+    { categoria: "Sobremesas com Laticínios", titulo: "", link: "https://www.youtube.com/watch?v=nob0oX5I7nM" },
+    { categoria: "Sobremesas com Laticínios", titulo: "", link: "https://www.youtube.com/watch?v=1mrAnbb1b4c" },
+    { categoria: "Sobremesas com Laticínios", titulo: "", link: "https://www.youtube.com/watch?v=YRdP1EZKK78" },
+    { categoria: "Sobremesas com Laticínios", titulo: "", link: "https://www.youtube.com/watch?v=ocn9Ss9tHlk" },
+
+    // ----- Receitas com Soro -----
+    { categoria: "Receitas com Soro", titulo: "", link: "https://www.youtube.com/watch?v=gxvME5nTrak" },
+    { categoria: "Receitas com Soro", titulo: "", link: "https://www.youtube.com/watch?v=3DZRRfZWVOY" },
+    { categoria: "Receitas com Soro", titulo: "", link: "https://www.youtube.com/watch?v=VGOn2pCqRZ4" },
+    { categoria: "Receitas com Soro", titulo: "", link: "https://www.youtube.com/watch?v=oMXBSMekknY" },
+    { categoria: "Receitas com Soro", titulo: "", link: "https://www.youtube.com/watch?v=YGjdHsIvcxU" },
+    { categoria: "Receitas com Soro", titulo: "", link: "https://www.youtube.com/watch?v=aiDSaDsWOuU" },
+    { categoria: "Receitas com Soro", titulo: "", link: "https://www.youtube.com/watch?v=fBn-7iYvJ-A" },
+    { categoria: "Receitas com Soro", titulo: "", link: "https://www.youtube.com/watch?v=YhndSjQUU_E" },
+    { categoria: "Receitas com Soro", titulo: "", link: "https://www.youtube.com/watch?v=GE-oyKS3euY" },
+    { categoria: "Receitas com Soro", titulo: "", link: "https://www.youtube.com/watch?v=JmXg8v-W58g" },
+  ],
+
+  // Vídeos bônus (mesmo formato)
+  bonus: [
+    { categoria: "Bônus", titulo: "", link: "https://www.youtube.com/watch?v=DWMzXsZRkQM" },
+    { categoria: "Bônus", titulo: "", link: "https://www.youtube.com/watch?v=81q_uuEiAAs" },
+    { categoria: "Bônus", titulo: "", link: "https://www.youtube.com/watch?v=N8O4Lbotavs" },
+    { categoria: "Bônus", titulo: "", link: "https://www.youtube.com/watch?v=Ftylaeh6x0s" },
+  ],
+
+};
+/* ===================================================================== */
+</script>
+
+<header class="hero" id="hero">
+  <h1>Laticínios Caseiros</h1>
+  <p>Receitas testadas e um guia completo para você produzir queijos, iogurtes, manteigas, requeijão e doces de leite em casa e até vender.</p>
+  <div class="linha"></div>
+</header>
+
+<nav id="menu">
+  <a href="#inicio" class="ativo">🏠 Início</a>
+  <a href="#videos">🎬 Vídeos</a>
+  <a href="#bonus">🎁 Bônus</a>
+</nav>
+
+<main>
+  <section id="inicio">
+    <div class="painel">
+      <div class="boasvindas">
+        <h2 class="titulo"><span>👋</span>Seja bem-vindo(a)!</h2>
+        <p>Que bom ter você aqui! Você adquiriu a coleção <b>Laticínios Caseiros</b>: e-books com receitas de queijos artesanais, iogurtes, manteigas, requeijão, cream cheese, pastas e doces de leite, além do Guia do Pequeno Produtor, para quem quer transformar a cozinha de casa em renda extra.</p>
+        <p>Seus e-books já foram enviados para você. Se o material te ajudar, você pode contribuir com o valor que achar justo. Cada contribuição me ajuda a continuar criando novas receitas e materiais.</p>
+      </div>
+
+    </div>
+
+    <div class="caixa-pix">
+      <h2 class="caixa-tit">💌 Escolha o valor que o seu coração mandar ❤️</h2>
+      <div class="contrib">
+        <div class="valores" id="valores"></div>
+        <div>
+          <div class="recado"><em>"Tudo o que é feito com carinho volta multiplicado. 🙏"</em>
+            <span>Este material foi feito com muito cuidado, receita por receita. Se ele fizer diferença na sua cozinha, contribua com o valor que o seu coração mandar. Fique à vontade!</span></div>
+          <div class="pix">
+            <div class="rot" id="pixRot">Chave PIX</div>
+            <div class="chave" id="pixChave"></div>
+            <button class="btn" id="copiarChave"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>COPIAR CÓDIGO PIX</button>
+            <div class="dados" id="pixDados"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <h2 class="titulo"><span>🎬</span>Vídeos complementares</h2>
+    <div class="aviso">⚠️ <b>Atenção:</b> estes vídeos são indicações de outros canais do YouTube para complementar seu aprendizado. Eles não fazem parte dos e-books e pertencem aos seus criadores.</div>
+    <div id="listaVideos"></div>
+  </section>
+
+  <section id="bonus">
+    <h2 class="titulo"><span>🎁</span>Conteúdos bônus</h2>
+    <div id="listaBonus"></div>
+  </section>
+</main>
+
+<footer><b>Laticínios Caseiros</b>Todos os direitos reservados. Material para uso pessoal; proibida a revenda.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+
+const $ = (id) => document.getElementById(id);
+const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 2200); }
+async function copiar(txt, msg) {
+  try { await navigator.clipboard.writeText(txt); }
+  catch { const a = document.createElement("textarea"); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
+  toast(msg);
+}
+
+/* ---------- valores ---------- */
+let escolhido = CONFIG.valores.findIndex(v => v.destaque); if (escolhido < 0) escolhido = 0;
+function desenharValores() {
+  $("valores").innerHTML = CONFIG.valores.map((v, i) => `
+    <button class="valor ${i === escolhido ? "sel" : ""}" data-i="${i}">
+      ${v.destaque ? `<span class="tag">${v.destaque}</span>` : ""}
+      <span class="ic">${v.icone}</span><span><b>${brl(v.valor)}</b><small>${v.texto}${v.bonus ? ` <strong>(+${v.bonus} Bônus)</strong>` : ""}</small></span>
+    </button>`).join("");
+  $("valores").querySelectorAll(".valor").forEach(b => b.onclick = () => { escolhido = +b.dataset.i; desenharValores(); });
+}
+$("pixRot").textContent = `Chave PIX (${CONFIG.pix.tipo})`;
+$("pixChave").textContent = CONFIG.pix.chave;
+$("pixDados").innerHTML = `<b>Banco:</b> ${CONFIG.pix.banco}<br><b>Nome:</b> ${CONFIG.pix.nome}`;
+$("pixRot").textContent = `CHAVE PIX (${CONFIG.pix.tipo.toUpperCase()})`;
+$("copiarChave").onclick = () => copiar(CONFIG.pix.chave, "Chave PIX copiada! Agora é só colar no app do seu banco.");
+desenharValores();
+
+/* ---------- vídeos ---------- */
+function idYoutube(link) {
+  const m = link.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null;
+}
+function cardVideo(v) {
+  const id = idYoutube(v.link); if (!id) return "";
+  return `<div class="video"><div class="frame" data-id="${id}">
+      <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div class="play"><i></i></div></div>
+      <div class="leg" ${v.titulo ? "" : `data-titulo="${id}"`}>${v.titulo || (v.categoria ? "Vídeo: " + v.categoria : "Vídeo")}</div>
+      <a class="yt" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">▶ Assistir no YouTube</a></div>`;
+}
+function listaVideos(lista, porCategoria) {
+  if (!lista.length) return `<div class="vazio">Em breve novos vídeos por aqui. 🎥</div>`;
+  if (!porCategoria) return `<div class="videos">${lista.map(cardVideo).join("")}</div>`;
+  const cats = [...new Set(lista.map(v => v.categoria || "Outros"))];
+  return cats.map(c => `<div class="categoria">${c}</div><div class="videos">${lista.filter(v => (v.categoria || "Outros") === c).map(cardVideo).join("")}</div>`).join("");
+}
+$("listaVideos").innerHTML = listaVideos(CONFIG.videos, true);
+$("listaBonus").innerHTML = listaVideos(CONFIG.bonus, false);
+// busca o título do vídeo no YouTube (pelo navegador de quem visita)
+document.querySelectorAll("[data-titulo]").forEach(async (el) => {
+  try {
+    const r = await fetch("https://noembed.com/embed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + el.dataset.titulo));
+    const d = await r.json(); if (d.title) el.textContent = d.title;
+  } catch (e) {}
+});
+document.addEventListener("click", (e) => {
+  const f = e.target.closest(".frame"); if (!f || f.querySelector("iframe")) return;
+  // aberto direto do computador (file://) o YouTube não deixa tocar embutido: abre no YouTube
+  if (location.protocol === "file:") { window.open("https://www.youtube.com/watch?v=" + f.dataset.id, "_blank"); return; }
+  f.innerHTML = `<iframe src="https://www.youtube.com/embed/${f.dataset.id}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+});
+
+/* ---------- menu ativo ao rolar ---------- */
+const links = [...document.querySelectorAll("nav a")];
+const obs = new IntersectionObserver((ents) => ents.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + en.target.id));
+}), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("main section").forEach(s => obs.observe(s));
+
+/* ---------- fotos opcionais ---------- */
+function usarFoto(src, el) {
+  if (!src) return; const img = new Image();
+  img.onload = () => { el.classList.add("foto"); el.style.backgroundImage = `url(${src})`; };
+  img.src = src;
+}
+usarFoto(CONFIG.fotoTopo, $("hero"));
+usarFoto(CONFIG.fotoFundo, $("fundo"));
+
+</script>
+</body>
+</html>

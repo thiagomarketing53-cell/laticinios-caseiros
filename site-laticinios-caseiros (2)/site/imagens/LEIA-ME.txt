@@ -1,0 +1,7 @@
+Coloque aqui as fotos do site:
+
+- fundo.jpg  -> foto de fundo da pagina
+- topo.jpg   -> foto do topo (pode ser a mesma foto)
+
+Os nomes precisam ser exatamente esses (tudo minusculo, .jpg).
+Se a sua foto for .png, salve como .jpg ou troque o nome no CONFIG do index.html.
